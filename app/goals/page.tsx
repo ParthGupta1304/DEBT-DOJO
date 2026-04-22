@@ -87,6 +87,7 @@ export default function GoalsPage() {
 
       if (!stakeRes.ok) {
         const err = await stakeRes.json();
+        console.log("Stake error response:", err);
         throw new Error(err.error || "Failed to build transaction");
       }
 

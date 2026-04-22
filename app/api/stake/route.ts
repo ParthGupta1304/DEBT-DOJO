@@ -8,7 +8,6 @@ import {
   clusterApiUrl,
   LAMPORTS_PER_SOL,
 } from "@solana/web3.js";
-import bs58 from "bs58";
 
 /**
  * POST /api/stake
@@ -23,6 +22,9 @@ export async function POST(req: NextRequest) {
   try {
     const { amountSOL, goalId, userId, userWallet } = await req.json();
 
+    console.log("Stake route hit");
+    console.log("Body:", { amountSOL, goalId, userId });
+    console.log("Escrow key exists:", !!process.env.ESCROW_PRIVATE_KEY);
     console.log("[API /api/stake] Params:", { amountSOL, goalId, userId, userWallet });
 
     if (!amountSOL || !goalId || !userId || !userWallet) {

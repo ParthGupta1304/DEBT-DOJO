@@ -9,7 +9,6 @@ import {
   LAMPORTS_PER_SOL,
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
-import bs58 from "bs58";
 import { getStake, updateStakeStatus } from "@/lib/stakes-store";
 
 /**
@@ -65,7 +64,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const escrowKeypair = Keypair.fromSecretKey(bs58.decode(escrowPrivateKey));
+    const escrowKeypair = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(escrowPrivateKey)));
 
     // Determine recipient
     let recipientPubkey: PublicKey;

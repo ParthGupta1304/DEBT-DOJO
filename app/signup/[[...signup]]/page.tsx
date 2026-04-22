@@ -1,5 +1,5 @@
 import { SignUp } from "@clerk/nextjs";
-import styles from "../../../signin/page.module.css";
+import styles from "../../signin/page.module.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
