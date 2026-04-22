@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Inter, Noto_Serif } from "next/font/google";
+import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+});
+
+export const metadata: Metadata = {
+  title: "DebtDojo | Conquer Your Debt",
+  description:
+    "AI debt coaching with lethal precision. We analyze your liabilities, identify the weakest links, and execute a strike plan to eliminate your debt.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${notoSerif.variable}`}
+    >
+      <head>
+      </head>
+      <body>
+        <ClerkProvider>
+          {children}
+        </ClerkProvider>
+      </body>
+    </html>
+  );
+}
