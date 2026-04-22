@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Navbar from "../components/Navbar";
 import styles from "./page.module.css";
 
 interface Message {
@@ -59,70 +61,77 @@ export default function ChatPage() {
   };
 
   return (
-    <div className={styles.chatPage}>
-      {/* Chat Header */}
-      <div className={styles.chatHeader}>
-        <div>
-          <span className="label-caps text-primary">TARGET LOCK</span>
-          <h2 style={{ fontSize: 20, marginTop: 4 }}>ELIMINATE DEBT</h2>
-        </div>
-        <div className={styles.stakeInfo}>
-          <div className={styles.stakeCard}>
-            <span className="label-caps text-muted">Active Stake</span>
-            <span className={styles.stakeAmount}>$500 Penalty</span>
-            <span className="text-muted" style={{ fontSize: 12, marginTop: 4, display: "block" }}>
-              Failure to meet the $1,200 monthly reduction will trigger an automatic donation to a charity you despise.
-            </span>
+    <>
+      <Navbar />
+      <div className={styles.chatPage}>
+        {/* Chat Header */}
+        <div className={styles.chatHeader}>
+          <div>
+            <span className="label-caps text-primary">TARGET LOCK</span>
+            <h2 style={{ fontSize: 20, marginTop: 4 }}>ELIMINATE DEBT</h2>
           </div>
-          <div className={styles.timerBadge}>
-            <span className="material-icons" style={{ fontSize: 16 }}>timer</span>
-            <span>7 DAYS REMAINING</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Messages */}
-      <div className={styles.messagesContainer}>
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`${styles.message} ${
-              msg.role === "sensei" ? styles.messageSensei : styles.messageUser
-            }`}
-          >
-            {msg.role === "sensei" && (
-              <div className={styles.messageAvatar}>
-                <span className="material-icons" style={{ fontSize: 20 }}>
-                  psychology
-                </span>
-              </div>
-            )}
-            <div className={styles.messageBubble}>
-              <p>{msg.content}</p>
+          <div className={styles.stakeInfo}>
+            <div className={styles.stakeCard}>
+              <span className="label-caps text-muted">Active Stake</span>
+              <span className={styles.stakeAmount}>$500 Penalty</span>
+              <span className="text-muted" style={{ fontSize: 12, marginTop: 4, display: "block" }}>
+                Failure to meet the $1,200 monthly reduction will trigger an automatic donation to a charity you despise.
+              </span>
+            </div>
+            <div className={styles.timerBadge}>
+              <span className="material-icons" style={{ fontSize: 16 }}>timer</span>
+              <span>7 DAYS REMAINING</span>
             </div>
           </div>
-        ))}
-      </div>
+        </div>
 
-      {/* Input */}
-      <div className={styles.chatInput}>
-        <input
-          type="text"
-          className="input-field"
-          placeholder="State your case, Ronin..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSend()}
-          id="chat-input"
-        />
-        <button
-          className="btn btn-primary"
-          onClick={handleSend}
-          id="chat-send"
-        >
-          <span className="material-icons" style={{ fontSize: 18 }}>send</span>
-        </button>
+        {/* Messages */}
+        <div className={styles.messagesContainer}>
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={`${styles.message} ${
+                msg.role === "sensei" ? styles.messageSensei : styles.messageUser
+              }`}
+            >
+              {msg.role === "sensei" && (
+                <div className={styles.messageAvatar}>
+                  <Image
+                    src="/sensei.png"
+                    alt="Sensei"
+                    width={40}
+                    height={40}
+                    className={styles.senseiAvatarImg}
+                  />
+                </div>
+              )}
+              <div className={styles.messageBubble}>
+                <p>{msg.content}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Input */}
+        <div className={styles.chatInput}>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="State your case, Ronin..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleSend()}
+            id="chat-input"
+          />
+          <button
+            className="btn btn-primary"
+            onClick={handleSend}
+            id="chat-send"
+          >
+            <span className="material-icons" style={{ fontSize: 18 }}>send</span>
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

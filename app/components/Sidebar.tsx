@@ -1,6 +1,6 @@
 "use client";
-
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "./Sidebar.module.css";
 
@@ -17,8 +17,11 @@ export default function Sidebar() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
-        <Link href="/" className={styles.logoLink}>
-          <div className={styles.logoBrand}>DEBTDOJO</div>
+        <Link href="/" className={styles.logoLink} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Image src="/logo.png" alt="DebtDojo Logo" width={32} height={32} style={{ objectFit: 'contain' }} className={styles.sidebarLogoImage} />
+            <span className={styles.logoBrand}>DEBTDOJO</span>
+          </div>
           <div className={styles.logoTagline}>FINANCIAL DISCIPLINE</div>
         </Link>
       </div>

@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import Link from "next/link";
 import type { Metadata } from "next";
+import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
   title: "Dojo Floor - DebtDojo",
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className={styles.dashboard}>
+    <>
+      <Navbar />
+      <div className={styles.dashboard}>
       <div className={styles.header}>
         <div>
           <span className="label-caps text-primary">MISSION CONTROL</span>
@@ -132,6 +135,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import styles from "./Navbar.module.css";
 
@@ -6,8 +7,9 @@ export default function Navbar() {
   return (
     <header className={styles.navbar}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
-          DEBTDOJO
+        <Link href="/" className={styles.brand} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Image src="/logo.png" alt="DebtDojo Logo" width={32} height={32} style={{ objectFit: 'contain' }} className={styles.brandImage} />
+          <span>DEBTDOJO</span>
         </Link>
 
         <nav className={styles.nav}>
@@ -38,7 +40,7 @@ export default function Navbar() {
             <Link href="/dashboard" className={`btn btn-ghost btn-sm`} style={{ marginRight: '8px' }}>
               DASHBOARD
             </Link>
-            <UserButton afterSignOutUrl="/" />
+            <UserButton />
           </Show>
         </div>
       </div>

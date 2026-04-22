@@ -1,11 +1,14 @@
 import Navbar from "./components/Navbar";
+import FallingLeaves from "./components/FallingLeaves";
 import styles from "./page.module.css";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function LandingPage() {
   return (
     <>
       <Navbar />
+      <FallingLeaves />
       <main className={styles.main}>
         {/* Hero Section */}
         <section className={styles.hero}>
@@ -28,36 +31,21 @@ export default function LandingPage() {
                   arrow_forward_ios
                 </span>
               </Link>
-              <Link href="#methodology" className="btn btn-secondary">
+              <Link href="#strike-plan" className="btn btn-secondary">
                 VIEW METHODOLOGY
               </Link>
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <div className={styles.heroCard}>
-              <div className={styles.heroCardHeader}>
-                <span className="label-caps text-primary">TARGET LOCK</span>
-                <span className="kanji-tag kanji-tag-danger">
-                  <span style={{ fontFamily: "var(--font-kanji)" }}>斬</span>
-                  ACTIVE
-                </span>
-              </div>
-              <div className={styles.heroCardMetric}>
-                <span className={styles.metricValue}>$24,850</span>
-                <span className={styles.metricLabel}>Total Debt Remaining</span>
-              </div>
-              <div className="debt-striker">
-                <div
-                  className="debt-striker-fill"
-                  style={{ width: "62%" }}
-                ></div>
-              </div>
-              <div className={styles.heroCardFooter}>
-                <span className="label-caps text-muted">62% ELIMINATED</span>
-                <span className="label-caps" style={{ color: "var(--color-success)" }}>
-                  ↓ $4,200 THIS MONTH
-                </span>
-              </div>
+            <div className={styles.mascotWrapper}>
+              <Image
+                src="/mascot.png"
+                alt="DebtDojo Mascot"
+                width={520}
+                height={520}
+                className={styles.mascotImage}
+                priority
+              />
             </div>
           </div>
         </section>
@@ -155,7 +143,10 @@ export default function LandingPage() {
           <div className="blade-divider"></div>
           <div className={styles.footerInner}>
             <div className={styles.footerBrand}>
-              <span className={styles.footerLogo}>DEBTDOJO</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Image src="/logo.png" alt="DebtDojo Logo" width={24} height={24} style={{ objectFit: 'contain' }} className={styles.footerLogoImage} />
+                <span className={styles.footerLogo}>DEBTDOJO</span>
+              </div>
               <span className="text-muted" style={{ fontSize: 12 }}>
                 © 2024 DEBTDOJO. CONQUER YOUR DEBT WITH LETHAL PRECISION.
               </span>
