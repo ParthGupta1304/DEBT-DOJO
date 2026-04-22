@@ -34,8 +34,11 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState("");
 
+  console.log("[ChatPage] Rendering chat. Messages count:", messages.length);
+
   const handleSend = () => {
     if (!input.trim()) return;
+    console.log("[ChatPage] Sending message:", input.trim());
     const newMsg: Message = {
       id: messages.length + 1,
       role: "user",

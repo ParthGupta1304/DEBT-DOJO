@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import Link from "next/link";
 
 export default function LandingPage() {
+  console.log("[LandingPage] Rendering landing page");
   return (
     <>
       <Navbar />

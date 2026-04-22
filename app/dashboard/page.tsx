@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardPage() {
+  console.log("[DashboardPage] Rendering dashboard");
   return (
     <div className={styles.dashboard}>
       <div className={styles.header}>

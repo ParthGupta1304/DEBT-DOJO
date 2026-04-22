@@ -38,7 +38,7 @@ export default function Navbar() {
             <Link href="/dashboard" className={`btn btn-ghost btn-sm`} style={{ marginRight: '8px' }}>
               DASHBOARD
             </Link>
-            <UserButton afterSignOutUrl="/" />
+            <UserButton />
           </Show>
         </div>
       </div>

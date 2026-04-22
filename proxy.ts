@@ -1,7 +1,9 @@
 
 import { clerkMiddleware } from '@clerk/nextjs/server'
 
-export default clerkMiddleware()
+export default clerkMiddleware((auth, req) => {
+  console.log(`[Middleware] Processing request to: ${req.url}`);
+})
 
 export const config = {
   matcher: [
