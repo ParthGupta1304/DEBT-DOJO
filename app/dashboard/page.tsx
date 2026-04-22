@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardPage() {
+  console.log("[DashboardPage] Rendering dashboard");
   return (
     <>
       <Navbar />

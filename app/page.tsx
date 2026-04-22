@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function LandingPage() {
+  console.log("[LandingPage] Rendering landing page");
   return (
     <>
       <Navbar />

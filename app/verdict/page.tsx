@@ -1,12 +1,23 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
 import styles from "./page.module.css";
 
 export default function VerdictPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [isReleasing, setIsReleasing] = useState(false);
+  const [releaseResult, setReleaseResult] = useState<{
+    pass: boolean;
+    message: string;
+    explorerUrl: string;
+    txSig: string;
+  } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const { publicKey, connected } = useWallet();
+
+  console.log("[VerdictPage] Rendering. Wallet connected:", connected);
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -30,6 +41,49 @@ export default function VerdictPage() {
       setFileName(files[0].name);
     }
   };
+
+  const handleRelease = async (pass: boolean) => {
+    if (!publicKey) {
+      console.error("[VerdictPage] No wallet connected for release");
+      return;
+    }
+
+    setIsReleasing(true);
+    console.log("[VerdictPage] Releasing stake. Pass:", pass, "User:", publicKey.toBase58());
+
+    try {
+      const res = await fetch("/api/release", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          goalId: "payoff", // In production, pull from context/URL
+          userId: publicKey.toBase58(),
+          pass,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Release failed");
+      }
+
+      console.log("[VerdictPage] Release complete:", data);
+      setReleaseResult(data);
+    } catch (error: any) {
+      console.error("[VerdictPage] Release error:", error);
+      setReleaseResult({
+        pass,
+        message: `Error: ${error.message}`,
+        explorerUrl: "",
+        txSig: "",
+      });
+    } finally {
+      setIsReleasing(false);
+    }
+  };
+
+  const network = process.env.NEXT_PUBLIC_SOLANA_NETWORK || "devnet";
 
   return (
     <div className={styles.verdictPage}>
@@ -113,6 +167,109 @@ export default function VerdictPage() {
                 <span style={{ color: "var(--color-primary-light)", fontFamily: "var(--font-headline)", fontWeight: 700 }}>+$192.50</span>
               </div>
             </div>
+
+            {/* Stake Release Buttons */}
+            {connected && !releaseResult && (
+              <div style={{
+                marginTop: 32,
+                paddingTop: 24,
+                borderTop: "1px solid var(--color-border)",
+                display: "flex",
+                gap: 16,
+              }}>
+                <button
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    background: "rgba(74, 124, 89, 0.15)",
+                    border: "1px solid var(--color-success)",
+                    color: "var(--color-success)",
+                  }}
+                  onClick={() => handleRelease(true)}
+                  disabled={isReleasing}
+                  id="verdict-pass"
+                >
+                  <span className="material-icons" style={{ fontSize: 18 }}>check_circle</span>
+                  {isReleasing ? "PROCESSING..." : "PASS — RETURN SOL"}
+                </button>
+                <button
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    background: "rgba(192, 57, 43, 0.15)",
+                    border: "1px solid var(--color-primary)",
+                    color: "var(--color-primary-light)",
+                  }}
+                  onClick={() => handleRelease(false)}
+                  disabled={isReleasing}
+                  id="verdict-fail"
+                >
+                  <span className="material-icons" style={{ fontSize: 18 }}>local_fire_department</span>
+                  {isReleasing ? "PROCESSING..." : "FAIL — DONATE TO CHARITY"}
+                </button>
+              </div>
+            )}
+
+            {/* Release Result */}
+            {releaseResult && (
+              <div style={{
+                marginTop: 32,
+                padding: 24,
+                background: releaseResult.pass
+                  ? "rgba(74, 124, 89, 0.1)"
+                  : "rgba(192, 57, 43, 0.1)",
+                border: `1px solid ${releaseResult.pass ? "var(--color-success)" : "var(--color-primary)"}`,
+              }}>
+                <div style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  marginBottom: 12,
+                }}>
+                  <span className="material-icons" style={{
+                    fontSize: 28,
+                    color: releaseResult.pass ? "var(--color-success)" : "var(--color-primary-light)",
+                  }}>
+                    {releaseResult.pass ? "verified" : "local_fire_department"}
+                  </span>
+                  <span style={{
+                    fontFamily: "var(--font-headline)",
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: releaseResult.pass ? "var(--color-success)" : "var(--color-primary-light)",
+                  }}>
+                    {releaseResult.pass ? "SOL RETURNED TO WALLET" : "SOL DONATED TO CHARITY"}
+                  </span>
+                </div>
+                <p style={{ fontSize: 14, color: "var(--color-on-surface-muted)", marginBottom: 12 }}>
+                  {releaseResult.message}
+                </p>
+                {releaseResult.explorerUrl && (
+                  <a
+                    href={releaseResult.explorerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "10px 20px",
+                      background: "var(--color-surface)",
+                      border: "1px solid var(--color-border)",
+                      color: "var(--color-primary-soft)",
+                      fontFamily: "var(--font-headline)",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      letterSpacing: "0.06em",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <span className="material-icons" style={{ fontSize: 16 }}>open_in_new</span>
+                    VIEW ON SOLANA EXPLORER
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

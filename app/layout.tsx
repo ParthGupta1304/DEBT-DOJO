@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, Noto_Serif } from "next/font/google";
-import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
+import { dark } from "@clerk/themes";
+import WalletConnectionProvider from "./components/WalletProvider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -32,6 +34,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  console.log("[RootLayout] Rendering...");
   return (
     <html
       lang="en"
@@ -41,8 +44,10 @@ export default function RootLayout({
       <head>
       </head>
       <body>
-        <ClerkProvider>
-          {children}
+        <ClerkProvider appearance={{ baseTheme: dark }}>
+          <WalletConnectionProvider>
+            {children}
+          </WalletConnectionProvider>
         </ClerkProvider>
       </body>
     </html>
