@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter, Noto_Serif } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
+import WalletConnectionProvider from "./components/WalletProvider";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -44,7 +45,9 @@ export default function RootLayout({
       </head>
       <body>
         <ClerkProvider appearance={{ baseTheme: dark }}>
-          {children}
+          <WalletConnectionProvider>
+            {children}
+          </WalletConnectionProvider>
         </ClerkProvider>
       </body>
     </html>

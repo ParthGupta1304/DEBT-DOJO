@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import WalletButton from "./WalletButton";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
@@ -26,6 +27,7 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <WalletButton />
           <Show when="signed-out">
             <SignInButton mode="modal">
               <button className={`btn btn-ghost btn-sm`}>SIGN IN</button>
